@@ -57,21 +57,19 @@ The output shows the answer first, followed by the specific reviews (with their 
 
 ## Data source
 
-The review dataset is originally from Kaggle: *[link to be added]*.
+The review dataset is originally from Kaggle: *https://www.kaggle.com/datasets/datafiniti/consumer-reviews-of-amazon-products*.
 
 ## What I learned
 
 Building this project gave me hands-on experience with the core concepts behind production Retrieval-Augmented Generation (RAG) systems.
 
-1. Retrieval-Augmented Generation (RAG): Learned why modern AI systems retrieve relevant knowledge before generating responses, reducing hallucinations while improving cost, scalability, and answer quality.
-2. Semantic Search with Embeddings: Understood how embedding models convert text into vector representations, enabling search based on meaning rather than keyword matching.
-3. Embedding Consistency: Learned the importance of using the same embedding model for both documents and user queries to ensure meaningful similarity comparisons.
-4. Vector Databases: Worked with ChromaDB to store and efficiently retrieve embeddings, understanding why vector databases are essential for scaling semantic search to large datasets.
-5. Two-Model Architecture: Learned how production RAG systems separate responsibilities between an embedding model (retrieval) and an LLM (response generation), optimizing both cost and performance.
-6. Two-Stage RAG Pipeline: Implemented separate ingestion and query workflows, understanding why embeddings are generated once during indexing while retrieval and generation happen in real time.
-7. Knowledge Base Curation: Experienced how the quality and diversity of source data directly influence system performance. Rebalancing the review dataset significantly improved retrieval quality for negative feedback and edge cases.
-8. Grounding AI Responses: Designed prompts that required the model to answer only from retrieved evidence and explicitly acknowledge when sufficient information was unavailable, reducing hallucinations.
-9. RAG Evaluation: Learned to evaluate AI systems through targeted test cases, including validating retrieval quality, testing edge cases, and performing adversarial prompts to verify that the system refuses unsupported questions instead of fabricating answers.
-10. AI System Design: Developed an end-to-end understanding of how retrieval, embeddings, vector search, prompting, and LLMs work together to build reliable, production-oriented AI applications.
+1. **How semantic search actually works.** Embeddings work a lot like human intuition — through a chain of associations: "dies by lunchtime" → device stopped → devices run on batteries → so this is about battery life. Technically, the embedding model maps every review into a multi-dimensional space as a "vector," positioning similar meanings close together. When you ask a question, it maps the question into that same space and retrieves the nearest reviews by proximity — which is why it can match "battery life" to a review that says "doesn't last long on a charge," without a single shared word.
 
-*Biggest takeaway*: I realized that the intelligence of a RAG application doesn't come solely from the LLM—it comes from the design of the entire retrieval pipeline, including data quality, embedding strategy, retrieval accuracy, grounding, and evaluation.
+2. **Data curation makes or breaks the tool.** I downloaded a sample from Kaggle and, exploring it, found a lot of noise: 41,421 rows across 21 columns — and when I checked a few sample rows, they happened to all be 5-star reviews. To build something robust I made three calls: 
+(a) trimmed the data from tens of thousands of rows to a few hundred, since this is a learning project; 
+(b) dropped all but the 3 columns the tool actually needed (review text, rating, title); and 
+(c) to avoid class imbalance, deliberately sampled a balance across all star ratings (1 through 5) and dropped rows with empty review text.
+
+3. **Grounding an AI so it doesn't hallucinate — and proving it.** Anti-hallucination is really the whole point of RAG. I built the guardrail by instructing the Claude API to answer using only the retrieved reviews, and to say "I don't have enough information" if they don't cover the question. I also had it print the 5 source reviews (with ratings) so every answer is verifiable. Then I tested it deliberately — I asked about "printer fuel efficiency," something nowhere in the data, and it correctly refused to invent an answer instead of hallucinating one.4. Biggest takeaway. I realized that the intelligence of a RAG application doesn't come solely from the LLM — it comes from the design of the entire retrieval pipeline, including data quality, embedding strategy, retrieval accuracy, grounding, and evaluation.
+
+**Biggest takeaway**: I realized that the intelligence of a RAG application doesn't come solely from the LLM—it comes from the design of the entire retrieval pipeline, including data quality, embedding strategy, retrieval accuracy, grounding, and evaluation.
