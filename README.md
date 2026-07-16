@@ -61,7 +61,17 @@ The review dataset is originally from Kaggle: *[link to be added]*.
 
 ## What I learned
 
-- How to turn unstructured text (reviews) into a searchable knowledge base using embeddings and a vector database, without needing to manually tag or categorize anything.
-- Why grounding an AI's answer in retrieved evidence produces more trustworthy results than asking it to answer from memory alone — and how to explicitly instruct a model to admit when it doesn't have enough information rather than guessing.
-- How to design a small pipeline as two clean, separate stages (build the knowledge base once, then query it repeatedly) rather than one monolithic script.
-- The importance of preparing balanced sample data (an even mix of positive and negative reviews) so a demo shows the system handling both praise and complaints, not just one-sided feedback.
+Building this project gave me hands-on experience with the core concepts behind production Retrieval-Augmented Generation (RAG) systems.
+
+1. Retrieval-Augmented Generation (RAG): Learned why modern AI systems retrieve relevant knowledge before generating responses, reducing hallucinations while improving cost, scalability, and answer quality.
+2. Semantic Search with Embeddings: Understood how embedding models convert text into vector representations, enabling search based on meaning rather than keyword matching.
+3. Embedding Consistency: Learned the importance of using the same embedding model for both documents and user queries to ensure meaningful similarity comparisons.
+4. Vector Databases: Worked with ChromaDB to store and efficiently retrieve embeddings, understanding why vector databases are essential for scaling semantic search to large datasets.
+5. Two-Model Architecture: Learned how production RAG systems separate responsibilities between an embedding model (retrieval) and an LLM (response generation), optimizing both cost and performance.
+6. Two-Stage RAG Pipeline: Implemented separate ingestion and query workflows, understanding why embeddings are generated once during indexing while retrieval and generation happen in real time.
+7. Knowledge Base Curation: Experienced how the quality and diversity of source data directly influence system performance. Rebalancing the review dataset significantly improved retrieval quality for negative feedback and edge cases.
+8. Grounding AI Responses: Designed prompts that required the model to answer only from retrieved evidence and explicitly acknowledge when sufficient information was unavailable, reducing hallucinations.
+9. RAG Evaluation: Learned to evaluate AI systems through targeted test cases, including validating retrieval quality, testing edge cases, and performing adversarial prompts to verify that the system refuses unsupported questions instead of fabricating answers.
+10. AI System Design: Developed an end-to-end understanding of how retrieval, embeddings, vector search, prompting, and LLMs work together to build reliable, production-oriented AI applications.
+
+*Biggest takeaway*: I realized that the intelligence of a RAG application doesn't come solely from the LLM—it comes from the design of the entire retrieval pipeline, including data quality, embedding strategy, retrieval accuracy, grounding, and evaluation.
